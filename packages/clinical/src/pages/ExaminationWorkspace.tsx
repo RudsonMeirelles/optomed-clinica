@@ -746,13 +746,106 @@ export const ExaminationWorkspace: React.FC<ExaminationWorkspaceProps> = ({
   };
 
   const handleSaveEncounter = (status: 'in_progress' | 'completed' = 'in_progress') => {
+    // FASE 27 / CORREÇÃO DIOPTRIAS: Se o atendimento estiver sendo concluído ('completed')
+    // e o examinador informou refração subjetiva, homologa automaticamente como Refração Final se ainda não homologada!
+    let finalRef = currentEncounter.finalRefraction;
+    if (status === 'completed' && !finalRef && currentEncounter.subjectiveRefraction) {
+      const sub = currentEncounter.subjectiveRefraction;
+      finalRef = {
+        ...sub,
+        id: generateUUID(),
+        encounterId: currentEncounter.id,
+        confirmedAt: new Date().toISOString(),
+        confirmedBy: currentEncounter.examinerName || 'Dr. Rudson Meirelles'
+      };
+    }
+
     const updated: ClinicalEncounter = {
       ...currentEncounter,
+      finalRefraction: finalRef,
       status,
       updatedAt: new Date().toISOString()
     };
     offlineDb.saveEncounter(updated);
     setCurrentEncounter(updated);
+
+    // Se o atendimento for CONCLUÍDO, salva automaticamente a Prescrição Óptica (Receituário de Dioptrias)
+    if (status === 'completed') {
+      try {
+        const ref = updated.finalRefraction || updated.subjectiveRefraction;
+        if (ref) {
+          const activeClinic = offlineDb.getActiveClinic();
+          const specialLensesText = ref.specialLenses?.trim() ? ` [Lentes Especiais: ${ref.specialLenses.trim()}]` : '';
+          const opticalInfoText = ref.additionalOpticalInfo?.trim() || '';
+          const opticalNotes = opticalInfoText
+            ? `${opticalInfoText}${specialLensesText}`
+            : (specialLensesText ? specialLensesText.trim() : 'Adaptação progressiva.');
+
+          const existingEncounterRxs = offlineDb.getPrescriptionsByEncounter(updated.id);
+          const existingIssued = existingEncounterRxs.find(r => r.isIssued);
+
+          let rxId = generateUUID();
+          let version = 1;
+          let supersedesId: string | undefined = undefined;
+
+          if (existingIssued) {
+            rxId = `rx-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+            version = (existingIssued.version || 1) + 1;
+            supersedesId = existingIssued.id;
+          } else if (existingEncounterRxs.length > 0) {
+            rxId = existingEncounterRxs[0].id;
+            version = existingEncounterRxs[0].version || 1;
+          }
+
+          const autoPrescription: Prescription = {
+            id: rxId,
+            encounterId: updated.id,
+            patientId: patient.id,
+            patientName: patient.fullName,
+            clinicId: updated.clinicId || activeClinic.id,
+            clinicName: activeClinic.name,
+            date: new Date().toISOString(),
+            expirationDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
+            od: {
+              sphere: ref.od?.sphere || 0,
+              cylinder: ref.od?.cylinder || 0,
+              axis: ref.od?.axis || 0,
+              addition: ref.od?.addition || ref.addition,
+              prism: ref.od?.prism,
+              prismBase: ref.od?.prismBase,
+              visualAcuity: ref.od?.visualAcuity
+            },
+            oe: {
+              sphere: ref.oe?.sphere || 0,
+              cylinder: ref.oe?.cylinder || 0,
+              axis: ref.oe?.axis || 0,
+              addition: ref.oe?.addition || ref.addition,
+              prism: ref.oe?.prism,
+              prismBase: ref.oe?.prismBase,
+              visualAcuity: ref.oe?.visualAcuity
+            },
+            addition: ref.addition,
+            pdDistanceMm: ref.pdDistanceMm || 62,
+            lensType: (ref.lensType as any) || (ref.addition ? 'multifocal' : 'monofocal'),
+            material: (ref.material as any) || 'resina',
+            treatments: ref.treatments && ref.treatments.length > 0 ? ref.treatments : ['Antirreflexo Digital', 'Filtro Luz Azul (BlueCut)'],
+            returnInstructions: updated.returnInstructions || (patient.nationality === 'PY' ? 'Control en 1 año para evaluación visual de rutina.' : 'Retorno em 1 ano para controle visual de rotina.'),
+            additionalOpticalInfo: opticalInfoText || undefined,
+            observations: opticalNotes,
+            examinerName: updated.examinerName || 'Dr. Rudson Meirelles',
+            examinerRegistry: 'CRM/CROO 123456',
+            version,
+            supersedesId,
+            isIssued: true
+          };
+
+          const savedRx = offlineDb.savePrescription(autoPrescription, updated.clinicId || activeClinic.id);
+          setActivePrescription(savedRx);
+        }
+      } catch (e) {
+        console.warn('Erro ao salvar prescrição automática na conclusão do atendimento:', e);
+      }
+    }
 
     // Se o atendimento for CONCLUÍDO na clínica IVS (ou padrão), gera automaticamente o lançamento financeiro de R$ 50,00 da consulta
     if (status === 'completed') {
