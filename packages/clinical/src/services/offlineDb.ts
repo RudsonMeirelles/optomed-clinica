@@ -402,8 +402,17 @@ class OfflineDatabaseService {
             const name = (a.patientName || '').toLowerCase();
             return !/paciente\s*\d/i.test(name) && !/paciente\s*avulso/i.test(name);
           });
-          if (cleanedApts.length !== apts.length) {
-            this.safeSetItem(aptKey, JSON.stringify(cleanedApts));
+          let aptModified = false;
+          const sanitizedApts = cleanedApts.map(a => {
+            const d = a.date || '';
+            if (d < '2026-11-17' && !a.isSettled) {
+              aptModified = true;
+              return { ...a, isSettled: true };
+            }
+            return a;
+          });
+          if (aptModified || cleanedApts.length !== apts.length) {
+            this.safeSetItem(aptKey, JSON.stringify(sanitizedApts));
           }
         }
       }
@@ -422,7 +431,7 @@ class OfflineDatabaseService {
             })
             .map(t => {
               const d = t.date || (t.createdAt ? t.createdAt.slice(0, 10) : '');
-              if (d < '2026-10-27' && !t.isSettled) {
+              if (d < '2026-11-17' && !t.isSettled) {
                 modified = true;
                 return { ...t, isSettled: true };
               }
