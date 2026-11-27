@@ -5230,5 +5230,263 @@
     ],
     "createdAt": "2026-11-12T14:00:00.000Z",
     "updatedAt": "2026-11-14T16:00:00.000Z"
+  },
+  {
+    "id": "rem_period_2026-11-17",
+    "appointmentId": "apt_fixed_2026-11-17",
+    "clinicId": "ivs",
+    "clinicName": "IVS - Instituto da Visão e Saúde",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "patientId": "pat_period_2026-11-17",
+    "patientName": "Atendimento do Período Contratado",
+    "date": "2026-11-17",
+    "time": "13:00",
+    "appointmentType": "refrativo",
+    "periodKind": "fixed_special",
+    "periodId": "esp_ivs_2026-11-17_meio_periodo",
+    "ruleDescription": "Terça-feira (13:00 às 18:00) - Meio Período: R$ 500,00",
+    "calculationBasis": "Atendimento em 2026-11-17. Regra: MEIO PERÍODO. Valor: R$ 500.00",
+    "ruleSnapshot": {
+      "ruleId": "esp_ivs_2026-11-17_meio_periodo",
+      "ruleType": "fixed_special",
+      "remunerationType": "fixed_period",
+      "remunerationValue": 500,
+      "clinicId": "ivs",
+      "examinerId": "user-examinador",
+      "examinerName": "Dr. Rudson Meirelles",
+      "explanation": "Meio Período - R$ 500,00",
+      "snapshotAt": "2026-11-17T13:00:00.000Z"
+    },
+    "calculatedAmount": 500,
+    "finalAmount": 500,
+    "status": "pending",
+    "auditTrail": [
+      {
+        "action": "CREATE",
+        "author": "Diretoria Financeira",
+        "timestamp": "2026-11-17T13:00:00.000Z",
+        "newAmount": 500,
+        "newStatus": "pending",
+        "reason": "Meio Período (R$ 500,00) em aberto"
+      }
+    ],
+    "createdAt": "2026-11-17T13:00:00.000Z",
+    "updatedAt": "2026-11-17T13:00:00.000Z"
+  },
+  {
+    "id": "rem_period_2026-11-18",
+    "appointmentId": "apt_fixed_2026-11-18",
+    "clinicId": "ivs",
+    "clinicName": "IVS - Instituto da Visão e Saúde",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "patientId": "pat_period_2026-11-18",
+    "patientName": "Atendimento do Período Contratado",
+    "date": "2026-11-18",
+    "time": "08:00",
+    "appointmentType": "refrativo",
+    "periodKind": "fixed_special",
+    "periodId": "esp_ivs_2026-11-18_meio_periodo",
+    "ruleDescription": "Quarta-feira (08:00 às 12:00) - Meio Período: R$ 500,00",
+    "calculationBasis": "Atendimento em 2026-11-18. Regra: MEIO PERÍODO. Valor: R$ 500.00",
+    "ruleSnapshot": {
+      "ruleId": "esp_ivs_2026-11-18_meio_periodo",
+      "ruleType": "fixed_special",
+      "remunerationType": "fixed_period",
+      "remunerationValue": 500,
+      "clinicId": "ivs",
+      "examinerId": "user-examinador",
+      "examinerName": "Dr. Rudson Meirelles",
+      "explanation": "Meio Período - R$ 500,00",
+      "snapshotAt": "2026-11-18T08:00:00.000Z"
+    },
+    "calculatedAmount": 500,
+    "finalAmount": 500,
+    "status": "pending",
+    "auditTrail": [
+      {
+        "action": "CREATE",
+        "author": "Diretoria Financeira",
+        "timestamp": "2026-11-18T08:00:00.000Z",
+        "newAmount": 500,
+        "newStatus": "pending",
+        "reason": "Meio Período (R$ 500,00) em aberto"
+      }
+    ],
+    "createdAt": "2026-11-18T08:00:00.000Z",
+    "updatedAt": "2026-11-18T08:00:00.000Z"
+  },
+  {
+    "id": "rem_custom_avulso_2026-11-18_1",
+    "appointmentId": "apt_avulso_2026-11-18_1",
+    "clinicId": "ivs",
+    "clinicName": "IVS - Instituto da Visão e Saúde",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "patientId": "pat_avulso_2026-11-18_1",
+    "patientName": "Consulta Avulsa",
+    "date": "2026-11-18",
+    "time": "14:30",
+    "appointmentType": "refrativo",
+    "periodKind": "avulso",
+    "periodId": "eav_ivs_meirelles",
+    "ruleDescription": "Atendimento Avulso fora do período contratado: R$ 50,00",
+    "calculationBasis": "Atendimento avulso realizado em 2026-11-18. Regra: AVULSO. Valor: R$ 50.00",
+    "ruleSnapshot": {
+      "ruleId": "eav_ivs_meirelles",
+      "ruleType": "avulso",
+      "remunerationType": "per_appointment",
+      "remunerationValue": 50,
+      "clinicId": "ivs",
+      "examinerId": "user-examinador",
+      "examinerName": "Dr. Rudson Meirelles",
+      "explanation": "Consulta Avulsa - R$ 50,00",
+      "snapshotAt": "2026-11-18T14:30:00.000Z"
+    },
+    "calculatedAmount": 50,
+    "finalAmount": 50,
+    "status": "pending",
+    "auditTrail": [
+      {
+        "action": "CREATE",
+        "author": "Diretoria Financeira",
+        "timestamp": "2026-11-18T14:30:00.000Z",
+        "newAmount": 50,
+        "newStatus": "pending",
+        "reason": "1 Consulta Avulsa fora do período contratado (R$ 50,00) em aberto"
+      }
+    ],
+    "createdAt": "2026-11-18T14:30:00.000Z",
+    "updatedAt": "2026-11-18T14:30:00.000Z"
+  },
+  {
+    "id": "rem_period_2026-11-21",
+    "appointmentId": "apt_fixed_2026-11-21",
+    "clinicId": "ivs",
+    "clinicName": "IVS - Instituto da Visão e Saúde",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "patientId": "pat_period_2026-11-21",
+    "patientName": "Atendimento do Período Contratado",
+    "date": "2026-11-21",
+    "time": "08:00",
+    "appointmentType": "refrativo",
+    "periodKind": "fixed_special",
+    "periodId": "esp_ivs_2026-11-21_periodo_completo",
+    "ruleDescription": "Sábado - Período Completo / Diária Integral: R$ 1.000,00",
+    "calculationBasis": "Atendimento em 2026-11-21. Regra: PERÍODO COMPLETO. Valor: R$ 1.000.00",
+    "ruleSnapshot": {
+      "ruleId": "esp_ivs_2026-11-21_periodo_completo",
+      "ruleType": "fixed_special",
+      "remunerationType": "fixed_period",
+      "remunerationValue": 1000,
+      "clinicId": "ivs",
+      "examinerId": "user-examinador",
+      "examinerName": "Dr. Rudson Meirelles",
+      "explanation": "Período Completo - R$ 1.000,00",
+      "snapshotAt": "2026-11-21T08:00:00.000Z"
+    },
+    "calculatedAmount": 1000,
+    "finalAmount": 1000,
+    "status": "pending",
+    "auditTrail": [
+      {
+        "action": "CREATE",
+        "author": "Diretoria Financeira",
+        "timestamp": "2026-11-21T08:00:00.000Z",
+        "newAmount": 1000,
+        "newStatus": "pending",
+        "reason": "Período Completo / Diária Integral (R$ 1.000,00) em aberto"
+      }
+    ],
+    "createdAt": "2026-11-21T08:00:00.000Z",
+    "updatedAt": "2026-11-21T08:00:00.000Z"
+  },
+  {
+    "id": "rem_period_2026-11-24",
+    "appointmentId": "apt_fixed_2026-11-24",
+    "clinicId": "ivs",
+    "clinicName": "IVS - Instituto da Visão e Saúde",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "patientId": "pat_period_2026-11-24",
+    "patientName": "Atendimento do Período Contratado",
+    "date": "2026-11-24",
+    "time": "13:00",
+    "appointmentType": "refrativo",
+    "periodKind": "fixed_special",
+    "periodId": "esp_ivs_2026-11-24_meio_periodo",
+    "ruleDescription": "Terça-feira (13:00 às 18:00) - Meio Período: R$ 500,00",
+    "calculationBasis": "Atendimento em 2026-11-24. Regra: MEIO PERÍODO. Valor: R$ 500.00",
+    "ruleSnapshot": {
+      "ruleId": "esp_ivs_2026-11-24_meio_periodo",
+      "ruleType": "fixed_special",
+      "remunerationType": "fixed_period",
+      "remunerationValue": 500,
+      "clinicId": "ivs",
+      "examinerId": "user-examinador",
+      "examinerName": "Dr. Rudson Meirelles",
+      "explanation": "Meio Período - R$ 500,00",
+      "snapshotAt": "2026-11-24T13:00:00.000Z"
+    },
+    "calculatedAmount": 500,
+    "finalAmount": 500,
+    "status": "pending",
+    "auditTrail": [
+      {
+        "action": "CREATE",
+        "author": "Diretoria Financeira",
+        "timestamp": "2026-11-24T13:00:00.000Z",
+        "newAmount": 500,
+        "newStatus": "pending",
+        "reason": "Meio Período (R$ 500,00) em aberto"
+      }
+    ],
+    "createdAt": "2026-11-24T13:00:00.000Z",
+    "updatedAt": "2026-11-24T13:00:00.000Z"
+  },
+  {
+    "id": "rem_period_2026-11-25",
+    "appointmentId": "apt_fixed_2026-11-25",
+    "clinicId": "ivs",
+    "clinicName": "IVS - Instituto da Visão e Saúde",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "patientId": "pat_period_2026-11-25",
+    "patientName": "Atendimento do Período Contratado",
+    "date": "2026-11-25",
+    "time": "08:00",
+    "appointmentType": "refrativo",
+    "periodKind": "fixed_special",
+    "periodId": "esp_ivs_2026-11-25_meio_periodo",
+    "ruleDescription": "Quarta-feira (08:00 às 12:00) - Meio Período: R$ 500,00",
+    "calculationBasis": "Atendimento em 2026-11-25. Regra: MEIO PERÍODO. Valor: R$ 500.00",
+    "ruleSnapshot": {
+      "ruleId": "esp_ivs_2026-11-25_meio_periodo",
+      "ruleType": "fixed_special",
+      "remunerationType": "fixed_period",
+      "remunerationValue": 500,
+      "clinicId": "ivs",
+      "examinerId": "user-examinador",
+      "examinerName": "Dr. Rudson Meirelles",
+      "explanation": "Meio Período - R$ 500,00",
+      "snapshotAt": "2026-11-25T08:00:00.000Z"
+    },
+    "calculatedAmount": 500,
+    "finalAmount": 500,
+    "status": "pending",
+    "auditTrail": [
+      {
+        "action": "CREATE",
+        "author": "Diretoria Financeira",
+        "timestamp": "2026-11-25T08:00:00.000Z",
+        "newAmount": 500,
+        "newStatus": "pending",
+        "reason": "Meio Período (R$ 500,00) em aberto"
+      }
+    ],
+    "createdAt": "2026-11-25T08:00:00.000Z",
+    "updatedAt": "2026-11-25T08:00:00.000Z"
   }
 ]
