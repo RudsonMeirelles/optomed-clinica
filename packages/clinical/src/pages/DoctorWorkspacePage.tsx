@@ -1523,15 +1523,16 @@ export const DoctorWorkspacePage: React.FC<DoctorWorkspacePageProps> = ({
                         ? `${encDateObj.toLocaleDateString('pt-BR')} às ${encDateObj.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
                         : enc.date;
                       
-                      const odSph = enc.subjectiveRefraction?.od?.sphere !== undefined
-                        ? (enc.subjectiveRefraction.od.sphere > 0 ? `+${enc.subjectiveRefraction.od.sphere.toFixed(2)}` : enc.subjectiveRefraction.od.sphere.toFixed(2))
+                      const effectiveRef = enc.finalRefraction || enc.subjectiveRefraction;
+                      const odSph = effectiveRef?.od?.sphere !== undefined
+                        ? (effectiveRef.od.sphere > 0 ? `+${effectiveRef.od.sphere.toFixed(2)}` : effectiveRef.od.sphere.toFixed(2))
                         : '0.00';
-                      const odCyl = enc.subjectiveRefraction?.od?.cylinder ? ` (${enc.subjectiveRefraction.od.cylinder > 0 ? '+' : ''}${enc.subjectiveRefraction.od.cylinder.toFixed(2)})` : '';
+                      const odCyl = effectiveRef?.od?.cylinder ? ` (${effectiveRef.od.cylinder > 0 ? '+' : ''}${effectiveRef.od.cylinder.toFixed(2)})` : '';
                       
-                      const oeSph = enc.subjectiveRefraction?.oe?.sphere !== undefined
-                        ? (enc.subjectiveRefraction.oe.sphere > 0 ? `+${enc.subjectiveRefraction.oe.sphere.toFixed(2)}` : enc.subjectiveRefraction.oe.sphere.toFixed(2))
+                      const oeSph = effectiveRef?.oe?.sphere !== undefined
+                        ? (effectiveRef.oe.sphere > 0 ? `+${effectiveRef.oe.sphere.toFixed(2)}` : effectiveRef.oe.sphere.toFixed(2))
                         : '0.00';
-                      const oeCyl = enc.subjectiveRefraction?.oe?.cylinder ? ` (${enc.subjectiveRefraction.oe.cylinder > 0 ? '+' : ''}${enc.subjectiveRefraction.oe.cylinder.toFixed(2)})` : '';
+                      const oeCyl = effectiveRef?.oe?.cylinder ? ` (${effectiveRef.oe.cylinder > 0 ? '+' : ''}${effectiveRef.oe.cylinder.toFixed(2)})` : '';
 
                       return (
                         <div key={enc.id} className="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5 text-xs hover:border-blue-300 transition-colors">
