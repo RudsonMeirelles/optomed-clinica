@@ -45,17 +45,17 @@
     "clinicId": "ivs",
     "examinerId": "user-examinador",
     "examinerName": "Dr. Rudson Meirelles",
-    "startDate": "2026-10-09",
-    "endDate": "2026-11-16",
+    "startDate": "2026-10-27",
+    "endDate": "2026-11-14",
     "totalFixedAmount": 4500,
     "totalAvulsoAmount": 800,
     "totalExtraordinaryAmount": 0,
     "totalGrossAmount": 5300,
     "status": "paid",
     "closedBy": "Diretoria Financeira",
-    "closedAt": "2026-11-17T13:45:33.355Z",
+    "closedAt": "2026-11-14T18:00:00.000Z",
     "paidBy": "Diretoria Financeira",
-    "paidAt": "2026-11-17T13:45:33.355Z",
+    "paidAt": "2026-11-14T18:00:00.000Z",
     "paymentMethod": "pix",
     "remunerationIds": [
       "rem_apt_apt-ivs-20261001-01",
@@ -143,6 +143,6 @@
       "rem_custom_avulso_2026-11-11_3",
       "rem_custom_avulso_2026-11-12_1"
     ],
-    "notes": "Fechamento e Acerto Financeiro Integral Liquidado de todos os atendimentos ate 16/11/2026 (7 Meios Periodos R$ 3.500 + 1 Periodo Integral 14/11 R$ 1.000 + 16 Consultas Avulsas R$ 800 = R$ 5.300,00)"
+    "notes": "Fechamento e Acerto Financeiro Integral Quitado no dia 14/11 referente aos atendimentos das datas 27, 28, 30, 31 de outubro e 03, 04, 09, 10, 11 e 14 de novembro de 2026."
   }
 ]
