@@ -167,7 +167,7 @@ export const FinancialManagementPage: React.FC<FinancialManagementPageProps> = (
 
   const loadData = (shouldSettleOld = false) => {
     if (shouldSettleOld) {
-      offlineDb.settleAllTransactionsUntilDate('2026-10-08', effectiveClinicId);
+      offlineDb.settleAllTransactionsUntilDate('2026-11-16', effectiveClinicId);
 
       // Limpeza de contingência: garante que qualquer despesa de repasse acumulado prévio do examinador
       // pertença ao período encerrado em 2026-10-08 e não conte como saída operacional de hoje (2026-10-09)
