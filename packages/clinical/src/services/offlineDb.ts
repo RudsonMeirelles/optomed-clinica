@@ -2759,7 +2759,7 @@ class OfflineDatabaseService {
         return aptDate >= CUTOFF_DATE
           && (a.status === 'completed' || aptAny.status === 'atendido')
           && !aptAny._deleted
-          && !a.isSettled
+          && !aptAny.isSettled
           && (!a.examinerId || a.examinerId === 'user-examinador')
           && (!a.examinerName || a.examinerName.toLowerCase().includes('rudson') || a.examinerName.toLowerCase().includes('meirelles'));
       });
