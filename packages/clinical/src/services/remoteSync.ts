@@ -390,7 +390,7 @@ class RemoteSyncService {
       const res = await fetch(base + '/api/data/' + clinicId + '/' + entity, {
         cache: 'no-store',
         headers: this.getAuthHeaders(),
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(5000),
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const json = await res.json();
@@ -522,7 +522,7 @@ class RemoteSyncService {
         const deltaRes = await fetch(deltaUrl, {
           cache: 'no-store',
           headers: this.getAuthHeaders(),
-          signal: AbortSignal.timeout(10000)
+          signal: AbortSignal.timeout(5000)
         });
 
         if (deltaRes.ok) {
