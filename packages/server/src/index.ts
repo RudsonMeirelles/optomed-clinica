@@ -681,12 +681,16 @@ const clinicalDistPath = path.resolve(__dirname, '../../clinical/dist');
 const apkPath = path.resolve(__dirname, '../../offline-tv/android/app/build/outputs/apk/debug/app-debug.apk');
 
 const staticCacheOptions = {
-  maxAge: '7d',
+  maxAge: '30d',
+  immutable: true,
   setHeaders: (res: express.Response, filePath: string) => {
     if (filePath.endsWith('.html')) {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
       res.setHeader('Pragma', 'no-cache');
       res.setHeader('Expires', '0');
+    } else if (filePath.match(/\.(js|css|woff2?|png|jpg|jpeg|gif|svg|ico)$/)) {
+      // Assets com hash no nome (Vite) podem ser cacheados agressivamente por 1 ano
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     }
   }
 };
