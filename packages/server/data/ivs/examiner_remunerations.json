@@ -5272,7 +5272,11 @@
       }
     ],
     "createdAt": "2026-11-17T13:00:00.000Z",
-    "updatedAt": "2026-11-17T13:00:00.000Z"
+    "updatedAt": "2026-11-17T13:00:00.000Z",
+    "amount": 500,
+    "amountCents": 50000,
+    "grossAmount": 500,
+    "netAmount": 500
   },
   {
     "id": "rem_period_2026-11-18",
@@ -5315,7 +5319,11 @@
       }
     ],
     "createdAt": "2026-11-18T08:00:00.000Z",
-    "updatedAt": "2026-11-18T08:00:00.000Z"
+    "updatedAt": "2026-11-18T08:00:00.000Z",
+    "amount": 500,
+    "amountCents": 50000,
+    "grossAmount": 500,
+    "netAmount": 500
   },
   {
     "id": "rem_custom_avulso_2026-11-18_1",
@@ -5358,7 +5366,11 @@
       }
     ],
     "createdAt": "2026-11-18T14:30:00.000Z",
-    "updatedAt": "2026-11-18T14:30:00.000Z"
+    "updatedAt": "2026-11-18T14:30:00.000Z",
+    "amount": 50,
+    "amountCents": 5000,
+    "grossAmount": 50,
+    "netAmount": 50
   },
   {
     "id": "rem_period_2026-11-21",
@@ -5401,7 +5413,11 @@
       }
     ],
     "createdAt": "2026-11-21T08:00:00.000Z",
-    "updatedAt": "2026-11-21T08:00:00.000Z"
+    "updatedAt": "2026-11-21T08:00:00.000Z",
+    "amount": 1000,
+    "amountCents": 100000,
+    "grossAmount": 1000,
+    "netAmount": 1000
   },
   {
     "id": "rem_period_2026-11-24",
@@ -5444,7 +5460,11 @@
       }
     ],
     "createdAt": "2026-11-24T13:00:00.000Z",
-    "updatedAt": "2026-11-24T13:00:00.000Z"
+    "updatedAt": "2026-11-24T13:00:00.000Z",
+    "amount": 500,
+    "amountCents": 50000,
+    "grossAmount": 500,
+    "netAmount": 500
   },
   {
     "id": "rem_period_2026-11-25",
@@ -5487,6 +5507,10 @@
       }
     ],
     "createdAt": "2026-11-25T08:00:00.000Z",
-    "updatedAt": "2026-11-25T08:00:00.000Z"
+    "updatedAt": "2026-11-25T08:00:00.000Z",
+    "amount": 500,
+    "amountCents": 50000,
+    "grossAmount": 500,
+    "netAmount": 500
   }
 ]
