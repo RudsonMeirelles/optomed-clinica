@@ -1841,7 +1841,8 @@
     "status": "completed",
     "isSettled": false,
     "createdBy": "Dr. Rudson Meirelles",
-    "createdAt": "2026-11-17T14:00:00.000Z"
+    "createdAt": "2026-11-17T14:00:00.000Z",
+    "_deleted": true
   },
   {
     "id": "tx_open_20261118_01",
@@ -1858,7 +1859,8 @@
     "status": "completed",
     "isSettled": false,
     "createdBy": "Dr. Rudson Meirelles",
-    "createdAt": "2026-11-18T09:00:00.000Z"
+    "createdAt": "2026-11-18T09:00:00.000Z",
+    "_deleted": true
   },
   {
     "id": "tx_open_20261118_02_avulso",
@@ -1875,7 +1877,8 @@
     "status": "completed",
     "isSettled": false,
     "createdBy": "Dr. Rudson Meirelles",
-    "createdAt": "2026-11-18T14:30:00.000Z"
+    "createdAt": "2026-11-18T14:30:00.000Z",
+    "_deleted": true
   },
   {
     "id": "tx_open_20261121_01",
@@ -1892,7 +1895,8 @@
     "status": "completed",
     "isSettled": false,
     "createdBy": "Dr. Rudson Meirelles",
-    "createdAt": "2026-11-21T09:00:00.000Z"
+    "createdAt": "2026-11-21T09:00:00.000Z",
+    "_deleted": true
   },
   {
     "id": "tx_open_20261124_01",
@@ -1909,7 +1913,8 @@
     "status": "completed",
     "isSettled": false,
     "createdBy": "Dr. Rudson Meirelles",
-    "createdAt": "2026-11-24T14:00:00.000Z"
+    "createdAt": "2026-11-24T14:00:00.000Z",
+    "_deleted": true
   },
   {
     "id": "tx_open_20261125_01",
@@ -1926,6 +1931,127 @@
     "status": "completed",
     "isSettled": false,
     "createdBy": "Dr. Rudson Meirelles",
-    "createdAt": "2026-11-25T09:00:00.000Z"
+    "createdAt": "2026-11-25T09:00:00.000Z",
+    "_deleted": true
+  },
+  {
+    "id": "tx_periodo_nov17_2026",
+    "clinicId": "ivs",
+    "type": "income",
+    "category": "consulta",
+    "description": "Atendimento por Período de 5h (Meia Diária) - Terça-feira 13h às 18h - R$ 500,00",
+    "amount": 500,
+    "amountCents": 50000,
+    "currency": "BRL",
+    "date": "2026-11-17",
+    "paymentMethod": "pending",
+    "patientName": "Período Contratado",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "isSettled": false,
+    "status": "completed",
+    "createdBy": "Dr. Rudson Meirelles",
+    "createdAt": "2026-11-17T18:00:00.000Z",
+    "updatedAt": "2026-11-17T18:00:00.000Z"
+  },
+  {
+    "id": "tx_periodo_nov18_2026",
+    "clinicId": "ivs",
+    "type": "income",
+    "category": "consulta",
+    "description": "Atendimento por Período de 5h (Meia Diária) - Quarta-feira 08h às 13h - R$ 500,00",
+    "amount": 500,
+    "amountCents": 50000,
+    "currency": "BRL",
+    "date": "2026-11-18",
+    "paymentMethod": "pending",
+    "patientName": "Período Contratado",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "isSettled": false,
+    "status": "completed",
+    "createdBy": "Dr. Rudson Meirelles",
+    "createdAt": "2026-11-18T13:00:00.000Z",
+    "updatedAt": "2026-11-18T13:00:00.000Z"
+  },
+  {
+    "id": "tx_avulso_nov18_2026",
+    "clinicId": "ivs",
+    "type": "income",
+    "category": "consulta",
+    "description": "Consulta Avulsa fora do Período Contratado - 18/11/2026 - R$ 50,00",
+    "amount": 50,
+    "amountCents": 5000,
+    "currency": "BRL",
+    "date": "2026-11-18",
+    "paymentMethod": "pending",
+    "patientName": "Consulta Avulsa",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "isSettled": false,
+    "status": "completed",
+    "createdBy": "Dr. Rudson Meirelles",
+    "createdAt": "2026-11-18T14:00:00.000Z",
+    "updatedAt": "2026-11-18T14:00:00.000Z"
+  },
+  {
+    "id": "tx_periodo_nov21_2026",
+    "clinicId": "ivs",
+    "type": "income",
+    "category": "consulta",
+    "description": "Diária Integral (8h) - Sábado 21/11/2026 - Período Completo - R$ 1.000,00",
+    "amount": 1000,
+    "amountCents": 100000,
+    "currency": "BRL",
+    "date": "2026-11-21",
+    "paymentMethod": "pending",
+    "patientName": "Diária Completa",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "isSettled": false,
+    "status": "completed",
+    "createdBy": "Dr. Rudson Meirelles",
+    "createdAt": "2026-11-21T18:00:00.000Z",
+    "updatedAt": "2026-11-21T18:00:00.000Z"
+  },
+  {
+    "id": "tx_periodo_nov24_2026",
+    "clinicId": "ivs",
+    "type": "income",
+    "category": "consulta",
+    "description": "Atendimento por Período de 5h (Meia Diária) - Terça-feira 13h às 18h - R$ 500,00",
+    "amount": 500,
+    "amountCents": 50000,
+    "currency": "BRL",
+    "date": "2026-11-24",
+    "paymentMethod": "pending",
+    "patientName": "Período Contratado",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "isSettled": false,
+    "status": "completed",
+    "createdBy": "Dr. Rudson Meirelles",
+    "createdAt": "2026-11-24T18:00:00.000Z",
+    "updatedAt": "2026-11-24T18:00:00.000Z"
+  },
+  {
+    "id": "tx_periodo_nov25_2026",
+    "clinicId": "ivs",
+    "type": "income",
+    "category": "consulta",
+    "description": "Atendimento por Período de 5h (Meia Diária) - Quarta-feira 08h às 13h - R$ 500,00",
+    "amount": 500,
+    "amountCents": 50000,
+    "currency": "BRL",
+    "date": "2026-11-25",
+    "paymentMethod": "pending",
+    "patientName": "Período Contratado",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "isSettled": false,
+    "status": "completed",
+    "createdBy": "Dr. Rudson Meirelles",
+    "createdAt": "2026-11-25T13:00:00.000Z",
+    "updatedAt": "2026-11-25T13:00:00.000Z"
   }
 ]
