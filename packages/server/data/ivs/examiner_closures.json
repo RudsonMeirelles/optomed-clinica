@@ -144,5 +144,34 @@
       "rem_custom_avulso_2026-11-12_1"
     ],
     "notes": "Fechamento e Acerto Financeiro Integral Quitado no dia 14/11 referente aos atendimentos das datas 27, 28, 30, 31 de outubro e 03, 04, 09, 10, 11 e 14 de novembro de 2026."
+  },
+  {
+    "id": "closure_ivs_meirelles_acerto_nov17_nov30_2026",
+    "clinicId": "ivs",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "startDate": "2026-11-17",
+    "endDate": "2026-11-30",
+    "totalFixedAmount": 3000,
+    "totalAvulsoAmount": 50,
+    "totalExtraordinaryAmount": 0,
+    "totalGrossAmount": 3050,
+    "status": "paid",
+    "closedBy": "Diretoria Financeira",
+    "closedAt": "2026-11-30T11:52:00.000Z",
+    "paidBy": "Diretoria Financeira",
+    "paidAt": "2026-11-30T11:52:00.000Z",
+    "paymentMethod": "pix",
+    "remunerationIds": [
+      "rem_period_2026-11-17",
+      "rem_period_2026-11-18",
+      "rem_custom_avulso_2026-11-18_1",
+      "rem_period_2026-11-21",
+      "rem_period_2026-11-24",
+      "rem_period_2026-11-25"
+    ],
+    "notes": "Fechamento e Acerto Financeiro Integral pago no dia 30/11/2026, referente aos atendimentos dos dias 17, 18, 21, 24 e 25 de novembro de 2026. 17/11 Meia Diária R$500 + 18/11 Meia Diária R$500 + 18/11 Avulsa R$50 + 21/11 Diária Integral R$1.000 + 24/11 Meia Diária R$500 + 25/11 Meia Diária R$500 = Total R$ 3.050,00",
+    "createdAt": "2026-11-30T11:52:00.000Z",
+    "updatedAt": "2026-11-30T15:53:56.963Z"
   }
 ]
