@@ -5518,5 +5518,45 @@
     "grossAmount": 500,
     "netAmount": 500,
     "paidAt": "2026-11-30T11:52:00.000Z"
+  },
+  {
+    "id": "rem_lote_nov27_2026",
+    "clinicId": "ivs",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "date": "2026-11-27",
+    "periodKind": "avulso",
+    "amount": 250,
+    "amountCents": 25000,
+    "grossAmount": 250,
+    "netAmount": 250,
+    "status": "pending",
+    "description": "5 Consultas Clínicas / Refração - Sexta-feira 27/11/2026 - 5 x R$50,00",
+    "ruleSnapshot": {
+      "type": "avulso",
+      "amount": 50
+    },
+    "createdAt": "2026-11-27T18:00:00.000Z",
+    "updatedAt": "2026-11-30T16:06:05.679Z"
+  },
+  {
+    "id": "rem_lote_nov28_2026",
+    "clinicId": "ivs",
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "date": "2026-11-28",
+    "periodKind": "avulso",
+    "amount": 950,
+    "amountCents": 95000,
+    "grossAmount": 950,
+    "netAmount": 950,
+    "status": "pending",
+    "description": "19 Consultas Clínicas / Refração - Sábado 28/11/2026 - 19 x R$50,00",
+    "ruleSnapshot": {
+      "type": "avulso",
+      "amount": 50
+    },
+    "createdAt": "2026-11-28T18:00:00.000Z",
+    "updatedAt": "2026-11-30T16:06:05.679Z"
   }
 ]
