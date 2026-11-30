@@ -1948,11 +1948,12 @@
     "patientName": "Período Contratado",
     "examinerId": "user-examinador",
     "examinerName": "Dr. Rudson Meirelles",
-    "isSettled": false,
+    "isSettled": true,
     "status": "completed",
     "createdBy": "Dr. Rudson Meirelles",
     "createdAt": "2026-11-17T18:00:00.000Z",
-    "updatedAt": "2026-11-17T18:00:00.000Z"
+    "updatedAt": "2026-11-30T15:53:56.963Z",
+    "settledAt": "2026-11-30T11:52:00.000Z"
   },
   {
     "id": "tx_periodo_nov18_2026",
@@ -1968,11 +1969,12 @@
     "patientName": "Período Contratado",
     "examinerId": "user-examinador",
     "examinerName": "Dr. Rudson Meirelles",
-    "isSettled": false,
+    "isSettled": true,
     "status": "completed",
     "createdBy": "Dr. Rudson Meirelles",
     "createdAt": "2026-11-18T13:00:00.000Z",
-    "updatedAt": "2026-11-18T13:00:00.000Z"
+    "updatedAt": "2026-11-30T15:53:56.963Z",
+    "settledAt": "2026-11-30T11:52:00.000Z"
   },
   {
     "id": "tx_avulso_nov18_2026",
@@ -1988,11 +1990,12 @@
     "patientName": "Consulta Avulsa",
     "examinerId": "user-examinador",
     "examinerName": "Dr. Rudson Meirelles",
-    "isSettled": false,
+    "isSettled": true,
     "status": "completed",
     "createdBy": "Dr. Rudson Meirelles",
     "createdAt": "2026-11-18T14:00:00.000Z",
-    "updatedAt": "2026-11-18T14:00:00.000Z"
+    "updatedAt": "2026-11-30T15:53:56.963Z",
+    "settledAt": "2026-11-30T11:52:00.000Z"
   },
   {
     "id": "tx_periodo_nov21_2026",
@@ -2008,11 +2011,12 @@
     "patientName": "Diária Completa",
     "examinerId": "user-examinador",
     "examinerName": "Dr. Rudson Meirelles",
-    "isSettled": false,
+    "isSettled": true,
     "status": "completed",
     "createdBy": "Dr. Rudson Meirelles",
     "createdAt": "2026-11-21T18:00:00.000Z",
-    "updatedAt": "2026-11-21T18:00:00.000Z"
+    "updatedAt": "2026-11-30T15:53:56.963Z",
+    "settledAt": "2026-11-30T11:52:00.000Z"
   },
   {
     "id": "tx_periodo_nov24_2026",
@@ -2028,11 +2032,12 @@
     "patientName": "Período Contratado",
     "examinerId": "user-examinador",
     "examinerName": "Dr. Rudson Meirelles",
-    "isSettled": false,
+    "isSettled": true,
     "status": "completed",
     "createdBy": "Dr. Rudson Meirelles",
     "createdAt": "2026-11-24T18:00:00.000Z",
-    "updatedAt": "2026-11-24T18:00:00.000Z"
+    "updatedAt": "2026-11-30T15:53:56.963Z",
+    "settledAt": "2026-11-30T11:52:00.000Z"
   },
   {
     "id": "tx_periodo_nov25_2026",
@@ -2048,10 +2053,32 @@
     "patientName": "Período Contratado",
     "examinerId": "user-examinador",
     "examinerName": "Dr. Rudson Meirelles",
-    "isSettled": false,
+    "isSettled": true,
     "status": "completed",
     "createdBy": "Dr. Rudson Meirelles",
     "createdAt": "2026-11-25T13:00:00.000Z",
-    "updatedAt": "2026-11-25T13:00:00.000Z"
+    "updatedAt": "2026-11-30T15:53:56.963Z",
+    "settledAt": "2026-11-30T11:52:00.000Z"
+  },
+  {
+    "id": "tx_repasse_examinador_nov30_2026",
+    "clinicId": "ivs",
+    "type": "expense",
+    "category": "salario",
+    "description": "Repasse / Acerto Financeiro Integral ao Examinador Dr. Rudson Meirelles - Ref. 17/11 a 25/11/2026 (R$ 3.050,00)",
+    "amount": 3050,
+    "amountCents": 305000,
+    "currency": "BRL",
+    "date": "2026-11-30",
+    "paymentMethod": "pix",
+    "patientName": null,
+    "examinerId": "user-examinador",
+    "examinerName": "Dr. Rudson Meirelles",
+    "isSettled": true,
+    "settledAt": "2026-11-30T11:52:00.000Z",
+    "status": "completed",
+    "createdBy": "Diretoria Financeira",
+    "createdAt": "2026-11-30T11:52:00.000Z",
+    "updatedAt": "2026-11-30T15:53:56.963Z"
   }
 ]
