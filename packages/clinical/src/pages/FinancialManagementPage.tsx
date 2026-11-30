@@ -149,6 +149,11 @@ export const FinancialManagementPage: React.FC<FinancialManagementPageProps> = (
 
   // Parâmetros de Repasse Semanal ao Examinador (IVS)
   const [examinerRepasseSuccess, setExaminerRepasseSuccess] = useState<string | null>(null);
+  const [selectedSettlementIndices, setSelectedSettlementIndices] = useState<number[]>([]);
+
+  useEffect(() => {
+    setSelectedSettlementIndices(settlementReport.dailyEntries.map((_, idx) => idx));
+  }, [settlementReport.dailyEntries.length]);
 
 
   // Formulário Nova Transação
@@ -423,38 +428,85 @@ export const FinancialManagementPage: React.FC<FinancialManagementPageProps> = (
     }
   };
 
-  // Efetivar Pagamento / Repasse ao Dr. Meirelles
-  const handleExecuteRepasse = (examinerName: string, amount: number) => {
+  // Helper para extrair data ISO (YYYY-MM-DD) de dayLabel ex: "27/11/2026 (Sexta-feira)"
+  const extractIsoDateFromLabel = (dayLabel: string): string | null => {
+    const match = dayLabel.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+    return match ? `${match[3]}-${match[2]}-${match[1]}` : null;
+  };
+
+  // Efetivar Pagamento / Repasse ao Dr. Meirelles (com suporte a seleção de datas)
+  const handleExecuteRepasse = (examinerName: string, amount: number, selectedIndices?: number[]) => {
     if (amount <= 0) {
-      alert('Não há valor acumulado para efetivação.');
+      alert('Selecione ao menos uma data ou verifique se há valor acumulado para efetivação.');
       return;
     }
 
     if (amount > summary.currentBalance) {
-      if (!confirm(`Atenção: O valor do pagamento (R$ ${amount.toFixed(2)}) é superior à disponibilidade imediata de caixa (R$ ${summary.currentBalance.toFixed(2)}).\nDeseja efetivar a saída financeira mesmo assim?`)) {
+      if (!confirm(`Atenção: O valor do pagamento (R$ ${amount.toFixed(2)}) é superior à disponibilidade imediata de caixa (R$ ${summary.currentBalance.toFixed(2)}).\nDeseja efetivar a saída financeira e dar baixa nas datas selecionadas mesmo assim?`)) {
         return;
       }
     }
 
+    const indicesToSettle = selectedIndices && selectedIndices.length > 0
+      ? selectedIndices
+      : settlementReport.dailyEntries.map((_, i) => i);
+
+    const settledDatesSet = new Set<string>();
+    const settledLabels: string[] = [];
+    indicesToSettle.forEach(idx => {
+      const entry = settlementReport.dailyEntries[idx];
+      if (entry) {
+        const iso = extractIsoDateFromLabel(entry.dayLabel);
+        if (iso) settledDatesSet.add(iso);
+        settledLabels.push(entry.dayLabel.split(' ')[0]);
+      }
+    });
+
+    const nowIso = new Date().toISOString();
+
+    // Dar baixa nas transações e agendamentos das datas selecionadas
+    if (settledDatesSet.size > 0) {
+      const curTxs = offlineDb.getTransactions(effectiveClinicId);
+      const updatedTxs = curTxs.map(t => {
+        const d = t.date || (t.createdAt ? t.createdAt.slice(0, 10) : '');
+        if (!t.isSettled && t.type === 'income' && settledDatesSet.has(d)) {
+          return { ...t, isSettled: true, settledAt: nowIso, updatedAt: nowIso };
+        }
+        return t;
+      });
+      offlineDb.saveTransactions(updatedTxs, effectiveClinicId);
+
+      const curApts = offlineDb.getAppointments(effectiveClinicId);
+      const updatedApts = curApts.map(a => {
+        const d = a.date || '';
+        if (!(a as any).isSettled && settledDatesSet.has(d)) {
+          return { ...a, isSettled: true, settledAt: nowIso, updatedAt: nowIso };
+        }
+        return a;
+      });
+      offlineDb.saveAppointments(updatedApts, effectiveClinicId);
+    }
+
     const today = new Date().toISOString().split('T')[0];
+    const datesSummary = settledLabels.length > 0 ? settledLabels.join(', ') : 'Período completo';
     const newTx: FinancialTransaction = {
       id: generateUUID(),
       clinicId: effectiveClinicId,
       type: 'expense',
       category: 'salario',
-      description: `Repasse & Acerto Semanal de Atendimentos: ${examinerName} (Ref: Dif. R$ 550 + 17 Consultas + Meia Diária)`,
+      description: `Repasse & Baixa de Atendimentos: ${examinerName} (Datas: ${datesSummary})`,
       amount,
       date: today,
       paymentMethod: 'pix',
       receiptNumber: `REP-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
       status: 'completed',
       createdBy: currentUser.fullName,
-      createdAt: new Date().toISOString()
+      createdAt: nowIso
     };
 
     offlineDb.saveTransaction(newTx, effectiveClinicId);
-    loadData();
-    setExaminerRepasseSuccess(`Pagamento de R$ ${amount.toFixed(2)} ao ${examinerName} efetivado com sucesso com emissão de comprovante!`);
+    loadData(false);
+    setExaminerRepasseSuccess(`Baixa e pagamento de R$ ${amount.toFixed(2)} ao ${examinerName} efetivados com sucesso!`);
     setTimeout(() => setExaminerRepasseSuccess(null), 5000);
   };
 
@@ -1170,6 +1222,21 @@ export const FinancialManagementPage: React.FC<FinancialManagementPageProps> = (
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 text-slate-500 uppercase font-bold text-[10px] border-b border-slate-200">
                     <tr>
+                      <th className="p-3.5 w-10 text-center">
+                        <input
+                          type="checkbox"
+                          title="Selecionar todas as datas"
+                          checked={settlementReport.dailyEntries.length > 0 && selectedSettlementIndices.length === settlementReport.dailyEntries.length}
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setSelectedSettlementIndices(settlementReport.dailyEntries.map((_, i) => i));
+                            } else {
+                              setSelectedSettlementIndices([]);
+                            }
+                          }}
+                          className="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                        />
+                      </th>
                       <th className="p-3.5">Dia / Data</th>
                       <th className="p-3.5">Descrição dos Atendimentos</th>
                       <th className="p-3.5 text-center">Qtd</th>
@@ -1182,6 +1249,7 @@ export const FinancialManagementPage: React.FC<FinancialManagementPageProps> = (
                     {/* Linha 1: Saldo Pendente da Semana Passada (apenas se houver saldo pendente) */}
                     {settlementReport.previousBalancePending > 0 && (
                       <tr className="bg-amber-50/50 hover:bg-amber-50 transition-colors">
+                        <td className="p-3.5 text-center"></td>
                         <td className="p-3.5 font-bold text-amber-900">Semana Anterior</td>
                         <td className="p-3.5 font-bold text-amber-900">
                           Diferença pendente de pagamento da semana passada a ser pago
@@ -1195,26 +1263,49 @@ export const FinancialManagementPage: React.FC<FinancialManagementPageProps> = (
                     )}
 
                     {/* Linhas dos atendimentos do período */}
-                    {settlementReport.dailyEntries.map((entry, idx) => (
-                      <tr key={idx} className="hover:bg-slate-50 transition-colors">
-                        <td className="p-3.5 font-bold text-slate-900">{entry.dayLabel}</td>
-                        <td className="p-3.5 text-slate-700">
-                          {entry.description}
-                        </td>
-                        <td className="p-3.5 text-center font-bold text-blue-700 font-mono">{entry.quantity}</td>
-                        <td className="p-3.5 text-right text-slate-600 font-mono">R$ {entry.unitPrice.toFixed(2)}</td>
-                        <td className="p-3.5 text-right font-black text-slate-900 font-mono text-sm">
-                          R$ {entry.totalAmount.toFixed(2)}
-                        </td>
-                      </tr>
-                    ))}
+                    {settlementReport.dailyEntries.map((entry, idx) => {
+                      const isSelected = selectedSettlementIndices.includes(idx);
+                      return (
+                        <tr
+                          key={idx}
+                          onClick={() => {
+                            setSelectedSettlementIndices(prev =>
+                              prev.includes(idx) ? prev.filter(i => i !== idx) : [...prev, idx]
+                            );
+                          }}
+                          className={`cursor-pointer transition-colors ${isSelected ? 'bg-emerald-50/40 hover:bg-emerald-50/70' : 'hover:bg-slate-50 opacity-60'}`}
+                        >
+                          <td className="p-3.5 text-center" onClick={(e) => e.stopPropagation()}>
+                            <input
+                              type="checkbox"
+                              checked={isSelected}
+                              onChange={() => {
+                                setSelectedSettlementIndices(prev =>
+                                  prev.includes(idx) ? prev.filter(i => i !== idx) : [...prev, idx]
+                                );
+                              }}
+                              className="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                            />
+                          </td>
+                          <td className="p-3.5 font-bold text-slate-900">{entry.dayLabel}</td>
+                          <td className="p-3.5 text-slate-700">
+                            {entry.description}
+                          </td>
+                          <td className="p-3.5 text-center font-bold text-blue-700 font-mono">{entry.quantity}</td>
+                          <td className="p-3.5 text-right text-slate-600 font-mono">R$ {entry.unitPrice.toFixed(2)}</td>
+                          <td className="p-3.5 text-right font-black text-slate-900 font-mono text-sm">
+                            R$ {entry.totalAmount.toFixed(2)}
+                          </td>
+                        </tr>
+                      );
+                    })}
 
                   </tbody>
                   
                   {/* Rodapé com Somatória */}
                   <tfoot className="bg-slate-900 text-white font-black text-xs border-t-2 border-slate-900">
                     <tr>
-                      <td colSpan={2} className="p-4 uppercase tracking-wider text-[11px]">
+                      <td colSpan={3} className="p-4 uppercase tracking-wider text-[11px]">
                         SOMATÓRIA GERAL A REPASSAR {settlementReport.previousBalancePending > 0 ? '(COM SALDO ANTERIOR)' : ''}
                       </td>
                       <td className="p-4 text-center text-amber-400 font-mono">
@@ -1302,11 +1393,20 @@ export const FinancialManagementPage: React.FC<FinancialManagementPageProps> = (
                   </div>
                 ) : (
                   <button
-                    onClick={() => handleExecuteRepasse('Dr. Rudson Meirelles', settlementReport.totalPayableAmount)}
-                    className="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-2xl font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 active:scale-95 transition-all cursor-pointer"
+                    onClick={() => {
+                      const selectedTotal = selectedSettlementIndices.reduce((sum, idx) => {
+                        const entry = settlementReport.dailyEntries[idx];
+                        return sum + (entry ? entry.totalAmount : 0);
+                      }, 0);
+                      handleExecuteRepasse('Dr. Rudson Meirelles', selectedTotal, selectedSettlementIndices);
+                    }}
+                    disabled={selectedSettlementIndices.length === 0}
+                    className="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-2xl font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 active:scale-95 transition-all cursor-pointer"
                   >
                     <DollarSign className="w-4 h-4" />
-                    <span>Efetivar Pagamento (Lançar Saída de Caixa)</span>
+                    <span>
+                      Dar Baixa nas Datas Selecionadas (R$ {selectedSettlementIndices.reduce((sum, idx) => sum + (settlementReport.dailyEntries[idx]?.totalAmount || 0), 0).toFixed(2)})
+                    </span>
                   </button>
                 )}
 
