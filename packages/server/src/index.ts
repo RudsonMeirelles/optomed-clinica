@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import { createServer } from 'http';
 import { WebSocketServer, WebSocket } from 'ws';
 import os from 'os';
+import { initPgStore, saveToPgStore, saveTombstoneToPgStore } from './pgStore.js';
 
 // Precedência de status de agendamento clínico para consolidação no servidor
 function getAppointmentStatusPrecedence(status: string): number {
@@ -248,6 +249,7 @@ function writeTombstone(clinicId: string, entity: string, id: string, deletedAt 
     fs.renameSync(tempPath, targetPath);
     // Atualiza cache imediatamente
     tombstoneCache.set(`${clinicId}__${entity}`, { data: stones, mtime: Date.now() });
+    saveTombstoneToPgStore(clinicId, entity, stones);
   } catch (err) {
     console.warn(`[Tombstone] Erro ao gravar lápide para ${entity}/${id}:`, err);
   }
@@ -371,6 +373,7 @@ function writeData(clinicId: string, entity: string, data: any[]): void {
   fs.renameSync(tempPath, targetPath);
   // Atualiza cache em memória
   dataCache.set(`${clinicId}__${entity}`, { data: JSON.parse(JSON.stringify(data)), mtime: Date.now() });
+  saveToPgStore(clinicId, entity, data);
 }
 
 import crypto from 'crypto';
@@ -1752,6 +1755,10 @@ function getLocalNetworkIp(): string {
 }
 
 if (process.env.NODE_ENV !== 'test' && !process.env.VITEST) {
+  initPgStore(dataDir, VALID_ENTITIES, (clinicId, entity, data) => {
+    dataCache.set(`${clinicId}__${entity}`, { data, mtime: Date.now() });
+  }).catch((err) => console.warn('[PgStore] init error:', err));
+
   const hostIp = getLocalNetworkIp();
   server.listen(PORT_DEFAULT, () => {
     console.log('OPTOTIPO MEIRELLES v2.2 - SERVIDOR LAN + API DADOS');
