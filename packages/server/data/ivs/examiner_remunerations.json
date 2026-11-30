@@ -5260,7 +5260,7 @@
     },
     "calculatedAmount": 500,
     "finalAmount": 500,
-    "status": "pending",
+    "status": "paid",
     "auditTrail": [
       {
         "action": "CREATE",
@@ -5272,11 +5272,12 @@
       }
     ],
     "createdAt": "2026-11-17T13:00:00.000Z",
-    "updatedAt": "2026-11-17T13:00:00.000Z",
+    "updatedAt": "2026-11-30T15:53:56.963Z",
     "amount": 500,
     "amountCents": 50000,
     "grossAmount": 500,
-    "netAmount": 500
+    "netAmount": 500,
+    "paidAt": "2026-11-30T11:52:00.000Z"
   },
   {
     "id": "rem_period_2026-11-18",
@@ -5307,7 +5308,7 @@
     },
     "calculatedAmount": 500,
     "finalAmount": 500,
-    "status": "pending",
+    "status": "paid",
     "auditTrail": [
       {
         "action": "CREATE",
@@ -5319,11 +5320,12 @@
       }
     ],
     "createdAt": "2026-11-18T08:00:00.000Z",
-    "updatedAt": "2026-11-18T08:00:00.000Z",
+    "updatedAt": "2026-11-30T15:53:56.963Z",
     "amount": 500,
     "amountCents": 50000,
     "grossAmount": 500,
-    "netAmount": 500
+    "netAmount": 500,
+    "paidAt": "2026-11-30T11:52:00.000Z"
   },
   {
     "id": "rem_custom_avulso_2026-11-18_1",
@@ -5354,7 +5356,7 @@
     },
     "calculatedAmount": 50,
     "finalAmount": 50,
-    "status": "pending",
+    "status": "paid",
     "auditTrail": [
       {
         "action": "CREATE",
@@ -5366,11 +5368,12 @@
       }
     ],
     "createdAt": "2026-11-18T14:30:00.000Z",
-    "updatedAt": "2026-11-18T14:30:00.000Z",
+    "updatedAt": "2026-11-30T15:53:56.963Z",
     "amount": 50,
     "amountCents": 5000,
     "grossAmount": 50,
-    "netAmount": 50
+    "netAmount": 50,
+    "paidAt": "2026-11-30T11:52:00.000Z"
   },
   {
     "id": "rem_period_2026-11-21",
@@ -5401,7 +5404,7 @@
     },
     "calculatedAmount": 1000,
     "finalAmount": 1000,
-    "status": "pending",
+    "status": "paid",
     "auditTrail": [
       {
         "action": "CREATE",
@@ -5413,11 +5416,12 @@
       }
     ],
     "createdAt": "2026-11-21T08:00:00.000Z",
-    "updatedAt": "2026-11-21T08:00:00.000Z",
+    "updatedAt": "2026-11-30T15:53:56.963Z",
     "amount": 1000,
     "amountCents": 100000,
     "grossAmount": 1000,
-    "netAmount": 1000
+    "netAmount": 1000,
+    "paidAt": "2026-11-30T11:52:00.000Z"
   },
   {
     "id": "rem_period_2026-11-24",
@@ -5448,7 +5452,7 @@
     },
     "calculatedAmount": 500,
     "finalAmount": 500,
-    "status": "pending",
+    "status": "paid",
     "auditTrail": [
       {
         "action": "CREATE",
@@ -5460,11 +5464,12 @@
       }
     ],
     "createdAt": "2026-11-24T13:00:00.000Z",
-    "updatedAt": "2026-11-24T13:00:00.000Z",
+    "updatedAt": "2026-11-30T15:53:56.963Z",
     "amount": 500,
     "amountCents": 50000,
     "grossAmount": 500,
-    "netAmount": 500
+    "netAmount": 500,
+    "paidAt": "2026-11-30T11:52:00.000Z"
   },
   {
     "id": "rem_period_2026-11-25",
@@ -5495,7 +5500,7 @@
     },
     "calculatedAmount": 500,
     "finalAmount": 500,
-    "status": "pending",
+    "status": "paid",
     "auditTrail": [
       {
         "action": "CREATE",
@@ -5507,10 +5512,11 @@
       }
     ],
     "createdAt": "2026-11-25T08:00:00.000Z",
-    "updatedAt": "2026-11-25T08:00:00.000Z",
+    "updatedAt": "2026-11-30T15:53:56.963Z",
     "amount": 500,
     "amountCents": 50000,
     "grossAmount": 500,
-    "netAmount": 500
+    "netAmount": 500,
+    "paidAt": "2026-11-30T11:52:00.000Z"
   }
 ]
