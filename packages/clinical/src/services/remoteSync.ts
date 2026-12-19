@@ -179,7 +179,7 @@ class RemoteSyncService {
   async checkApiAvailable(): Promise<boolean> {
     const base = getApiBase();
     try {
-      const res = await fetch(base + '/health', { cache: 'no-store', signal: AbortSignal.timeout(3000) });
+      const res = await fetch(base + '/health', { cache: 'no-store', signal: AbortSignal.timeout(15000) });
       return res.ok;
     } catch {
       return false;
@@ -346,7 +346,7 @@ class RemoteSyncService {
         method: 'POST',
         headers: this.getAuthHeaders(opId),
         body: JSON.stringify({ record, operationId: opId }),
-        signal: AbortSignal.timeout(4000)
+        signal: AbortSignal.timeout(12000)
       });
       if (res.ok) {
         return true;
@@ -370,7 +370,7 @@ class RemoteSyncService {
       const res = await fetch(`${base}/api/data/${clinicId}/${entity}/${id}`, {
         method: 'DELETE',
         headers: this.getAuthHeaders(opId),
-        signal: AbortSignal.timeout(4000)
+        signal: AbortSignal.timeout(12000)
       });
       if (res.ok) {
         return true;
