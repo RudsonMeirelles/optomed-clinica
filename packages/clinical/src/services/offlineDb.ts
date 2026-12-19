@@ -2764,7 +2764,18 @@ class OfflineDatabaseService {
           && (!a.examinerName || a.examinerName.toLowerCase().includes('rudson') || a.examinerName.toLowerCase().includes('meirelles'));
       });
 
-      // Verificar quais datas têm appointments mas não têm transações (lacunas)
+      // --- FALLBACK 2: usar encounters concluídos (ex: atendidos via "Abrir Ficha" sem agendamento prévio) ---
+      const allEncounters = this.getEncounters(clinicId);
+      const completedEncounters = allEncounters.filter(e => {
+        const encDate = (e.completedAt || e.createdAt || '').slice(0, 10);
+        const encAny = e as any;
+        return encDate >= CUTOFF_DATE
+          && e.status === 'completed'
+          && !encAny._deleted
+          && !encAny.isSettled;
+      });
+
+      // Verificar quais datas têm appointments/encounters mas não têm transações (lacunas)
       const datesWithTransactions = new Set(openTransactions.map(t => t.date || (t.createdAt ? t.createdAt.slice(0, 10) : '')));
       const datesWithAppointmentsOnly = new Set(
         completedAppointments
@@ -2795,8 +2806,37 @@ class OfflineDatabaseService {
           createdAt: a.completedAt || a.updatedAt || `${a.date}T12:00:00.000Z`
         }));
 
-      // Mesclar transações reais + sintéticas
-      const allOpenTransactions = [...openTransactions, ...syntheticTransactions];
+      const datesWithTxsOrApts = new Set([...datesWithTransactions, ...datesWithAppointmentsOnly]);
+      const syntheticFromEncounters = completedEncounters
+        .filter(e => {
+          const encDate = (e.completedAt || e.createdAt || '').slice(0, 10);
+          return encDate && !datesWithTxsOrApts.has(encDate);
+        })
+        .map(e => {
+          const encDate = (e.completedAt || e.createdAt || '').slice(0, 10);
+          return {
+            id: `tx_synth_enc_${e.id}`,
+            clinicId,
+            type: 'income' as const,
+            category: 'consulta' as const,
+            description: `Consulta Oftalmológica / Refração`,
+            amount: 50.00,
+            amountCents: 5000,
+            currency: 'BRL' as const,
+            date: encDate,
+            paymentMethod: 'cash' as const,
+            patientId: e.patientId,
+            patientName: 'Paciente',
+            encounterId: e.id,
+            status: 'completed' as const,
+            isSettled: false,
+            createdBy: examinerName,
+            createdAt: e.completedAt || e.createdAt || `${encDate}T12:00:00.000Z`
+          };
+        });
+
+      // Mesclar transações reais + sintéticas (agendamentos e prontuários concluídos)
+      const allOpenTransactions = [...openTransactions, ...syntheticTransactions, ...syntheticFromEncounters];
       const hasData = allOpenTransactions.length > 0;
 
       // Verifica se houve lançamento de pagamento de repasse ao examinador
