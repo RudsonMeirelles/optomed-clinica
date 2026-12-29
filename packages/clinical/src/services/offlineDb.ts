@@ -2996,16 +2996,20 @@ class OfflineDatabaseService {
           periodDescription = firstDate === lastDate ? `Dia ${fLabel}` : `${fLabel} a ${lLabel}`;
         }
 
+        const isPrev400Settled = typeof localStorage !== 'undefined' && localStorage.getItem('optomed_ivs_prev_balance_400_settled') === 'true';
+        const previousBalancePending = isPrev400Settled ? 0 : 400.00;
+        const totalPayableAmount = totalProductionAmount + previousBalancePending;
+
         return {
           examinerName,
           periodDescription,
-          previousBalancePending: 0,
+          previousBalancePending,
           dailyEntries,
           totalConsultationsCount,
           totalProductionAmount,
-          totalPayableAmount: totalProductionAmount,
+          totalPayableAmount,
           currentCashBalance: summary.currentBalance,
-          hasCashAvailability: summary.currentBalance >= totalProductionAmount,
+          hasCashAvailability: summary.currentBalance >= totalPayableAmount,
           settlementStatus: 'pending'
         };
       }
