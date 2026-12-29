@@ -405,7 +405,7 @@ class OfflineDatabaseService {
           let aptModified = false;
           const sanitizedApts = cleanedApts.map(a => {
             const d = a.date || '';
-            if (d < '2026-11-17' && !a.isSettled) {
+            if (d < '2026-12-16' && !a.isSettled) {
               aptModified = true;
               return { ...a, isSettled: true };
             }
@@ -431,7 +431,7 @@ class OfflineDatabaseService {
             })
             .map(t => {
               const d = t.date || (t.createdAt ? t.createdAt.slice(0, 10) : '');
-              if (d < '2026-11-17' && !t.isSettled) {
+              if (d < '2026-12-16' && !t.isSettled) {
                 modified = true;
                 return { ...t, isSettled: true };
               }
@@ -2739,8 +2739,8 @@ class OfflineDatabaseService {
       const allTransactions = this.getTransactions(clinicId);
       const allAppointments = this.getAppointments(clinicId);
 
-      // Transações em aberto a partir de 17/11/2026 (período anterior até 16/11/2026 quitado integralmente com Dr. Meirelles)
-      const CUTOFF_DATE = '2026-11-17';
+      // Transações em aberto a partir de 16/12/2026 (período anterior até 15/12/2026 quitado integralmente)
+      const CUTOFF_DATE = '2026-12-16';
       const openTransactions = allTransactions.filter(t => {
         const txDate = t.date || (t.createdAt ? t.createdAt.slice(0, 10) : '');
         const isConsultationCategory = !t.category || t.category === 'consulta' || t.description.toLowerCase().includes('consulta') || t.description.toLowerCase().includes('refração') || t.description.toLowerCase().includes('atendimento');
