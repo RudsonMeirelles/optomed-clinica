@@ -514,6 +514,9 @@ export const FinancialManagementPage: React.FC<FinancialManagementPageProps> = (
     };
 
     offlineDb.saveTransaction(newTx, effectiveClinicId);
+    if (settlementReport.previousBalancePending > 0 && typeof localStorage !== 'undefined') {
+      localStorage.setItem('optomed_ivs_prev_balance_400_settled', 'true');
+    }
     loadData(false);
     setExaminerRepasseSuccess(`Baixa e pagamento de R$ ${amount.toFixed(2)} ao ${examinerName} efetivados com sucesso!`);
     setTimeout(() => setExaminerRepasseSuccess(null), 5000);
@@ -1406,15 +1409,15 @@ export const FinancialManagementPage: React.FC<FinancialManagementPageProps> = (
                       const selectedTotal = selectedSettlementIndices.reduce((sum, idx) => {
                         const entry = settlementReport.dailyEntries[idx];
                         return sum + (entry ? entry.totalAmount : 0);
-                      }, 0);
+                      }, 0) + (settlementReport.previousBalancePending || 0);
                       handleExecuteRepasse('Dr. Rudson Meirelles', selectedTotal, selectedSettlementIndices);
                     }}
-                    disabled={selectedSettlementIndices.length === 0}
+                    disabled={selectedSettlementIndices.length === 0 && (settlementReport.previousBalancePending || 0) <= 0}
                     className="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-2xl font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 active:scale-95 transition-all cursor-pointer"
                   >
                     <DollarSign className="w-4 h-4" />
                     <span>
-                      Dar Baixa nas Datas Selecionadas (R$ {selectedSettlementIndices.reduce((sum, idx) => sum + (settlementReport.dailyEntries[idx]?.totalAmount || 0), 0).toFixed(2)})
+                      Dar Baixa nas Datas Selecionadas (R$ {(selectedSettlementIndices.reduce((sum, idx) => sum + (settlementReport.dailyEntries[idx]?.totalAmount || 0), 0) + (settlementReport.previousBalancePending || 0)).toFixed(2)})
                     </span>
                   </button>
                 )}
