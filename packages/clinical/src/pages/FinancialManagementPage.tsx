@@ -485,6 +485,15 @@ export const FinancialManagementPage: React.FC<FinancialManagementPageProps> = (
         return a;
       });
       offlineDb.saveAppointments(updatedApts, effectiveClinicId);
+
+      // Também dar baixa nos encounters concluídos (atendimentos via "Abrir Ficha") das datas selecionadas
+      const curEncs = offlineDb.getEncounters(effectiveClinicId);
+      curEncs.forEach(enc => {
+        const d = (enc.completedAt || enc.createdAt || '').slice(0, 10);
+        if (!(enc as any).isSettled && enc.status === 'completed' && settledDatesSet.has(d)) {
+          offlineDb.saveEncounter({ ...enc, isSettled: true, settledAt: nowIso, updatedAt: nowIso } as any, effectiveClinicId);
+        }
+      });
     }
 
     const today = new Date().toISOString().split('T')[0];
